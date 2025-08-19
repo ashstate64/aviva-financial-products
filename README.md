@@ -1,36 +1,172 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aviva Financial Products Landing Page
 
-## Getting Started
+A modern, responsive landing page showcasing Aviva's premium financial products, built with Next.js 15, TypeScript, and Tailwind CSS. This project recreates Aviva's distinctive design language with their signature skewed layouts, color palette, and typography.
 
-First, run the development server:
+## 🎯 Features
+
+- **Authentic Aviva Design**: Recreates Aviva's unique visual identity with skewed layouts and signature color scheme
+- **Three Financial Products**: Showcases two fixed income bonds and one high-interest savings account
+- **Mobile-First Responsive**: Optimized for all device sizes with smooth animations
+- **Modern Tech Stack**: Built with Next.js 15, TypeScript, and Tailwind CSS
+- **Interactive Elements**: Smooth scrolling navigation, hover effects, and mobile menu
+- **Performance Optimized**: Fast loading with Next.js Image optimization
+
+## 🎨 Design Elements
+
+### Color Palette
+- **Primary Blue**: `#191d64` (Aviva Wealth 800)
+- **Accent Yellow**: `#ffd900` (Aviva Yellow 500)
+- **Light Blue**: `#9ccdfb` (Aviva Blue 300)
+- **Neutral Grays**: Various shades from `#f7f7f7` to `#191919`
+- **Success Green**: `#d0ebb9` (Aviva Green 500)
+- **Teal Accent**: `#37afba` (Aviva Teal 500)
+
+### Typography
+- **Display Font**: Aviva Curve (fallback to Source Sans Pro)
+- **Body Font**: Source Sans Pro Variable Font
+- **Weights**: Light (300), Normal (400), Medium (500), Semibold (600), Bold (700)
+
+### Signature Design Elements
+- **Skewed Layouts**: Aviva's characteristic -20° skew transforms
+- **Geometric Patterns**: Rounded corners and angular intersections
+- **Gradient Overlays**: Subtle background gradients
+- **Floating Elements**: Animated calculator icons and badges
+
+## 📦 Products Featured
+
+### 1. Fixed Income Bond - Series A
+- **Coupon**: 4.375% (Bi-annually)
+- **Issuer**: Aviva PLC
+- **Redemption**: 12 September 2049
+- **Issue Size**: £400.0M
+
+### 2. Fixed Income Bond - Series B
+- **Coupon**: 6.125% (Annually)
+- **Issuer**: Aviva PLC
+- **Redemption**: 14 November 2036
+- **Issue Size**: £200.0M
+
+### 3. High Interest Savings Account
+- **AER**: 4.24% (Fixed, 1 Year)
+- **Range**: £25,000 – £2,000,000
+- **Access**: End of term
+- **Cooling-off**: 14 days
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn package manager
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd aviva-financial-products
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+3. **Start development server**
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
+
+4. **Open in browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+### Build for Production
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📱 Mobile-First Design
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The landing page is built with a mobile-first approach, ensuring optimal experience across all devices:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Mobile**: Stacked layout with touch-friendly navigation
+- **Tablet**: Optimized grid layouts and spacing
+- **Desktop**: Full Aviva hero design with skewed elements
 
-## Learn More
+## 🎭 Animations
 
-To learn more about Next.js, take a look at the following resources:
+- **Hero Animation**: Content slides up with staggered timing
+- **Product Cards**: Hover effects with subtle lift animations
+- **Floating Elements**: Gentle floating animation for calculator icon
+- **Smooth Scrolling**: Navigation with smooth scroll behavior
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🏗️ Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/
+│   ├── globals.css          # Aviva design system styles
+│   ├── layout.tsx           # Root layout
+│   └── page.tsx             # Main landing page
+└── components/
+    ├── Header.tsx           # Navigation with mobile menu
+    ├── Hero.tsx             # Hero section with Aviva styling
+    └── ProductCard.tsx      # Reusable product display cards
+```
 
-## Deploy on Vercel
+## 🎨 Customization
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Adding New Products
+Edit the `products` array in `src/app/page.tsx`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```typescript
+const products = [
+  {
+    title: "Your Product Name",
+    productType: "Product Type",
+    primaryRate: "X.XX%",
+    rateLabel: "Rate Description",
+    features: [
+      { label: "Feature", value: "Value" }
+    ],
+    bgColor: "bg-gradient-to-br from-aviva-blue-50 to-white",
+    accentColor: "border-aviva-blue-600"
+  }
+];
+```
+
+### Modifying Colors
+Update the color palette in `tailwind.config.ts` under the `colors` section.
+
+### Adding Images
+Place new images in `public/images/` and reference them with `/images/filename.ext`.
+
+## 🔧 Technologies Used
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Fonts**: Source Sans Pro (Google Fonts)
+- **Images**: Next.js Image Optimization
+- **Animations**: CSS Keyframes + Tailwind
+
+## 📄 License
+
+This project is for demonstration purposes. Aviva branding and assets are property of Aviva PLC.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test responsiveness across devices
+5. Submit a pull request
+
+---
+
+**Note**: This is a demonstration project showcasing modern web development techniques with Aviva's design language. For actual financial products, please visit [aviva.co.uk](https://www.aviva.co.uk).

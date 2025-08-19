@@ -1,26 +1,119 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #191919;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-source-sans), 'Source Sans Pro', system-ui, sans-serif;
+  line-height: 1.6;
 }
+
+/* Tailwind v4 Animation Definitions */
+@keyframes panel-animation {
+  0% { scale: 0.915; }
+  100% { scale: 1; }
+}
+
+@keyframes content-animation {
+  0% { opacity: 0; transform: translateY(60px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100vw); }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(32px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-panel-animation { animation: panel-animation 0.75s ease-in-out; }
+.animate-content-animation { animation: content-animation 0.75s ease-in-out; }
+.animate-shimmer { animation: shimmer 2s linear infinite; }
+.animate-fade-in { animation: fade-in 0.3s ease-in-out; }
+.animate-slide-up { animation: slide-up 0.6s ease-out; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* Aviva Custom Components */
+@layer components {
+  .aviva-button-primary {
+    @apply bg-aviva-yellow-500 text-aviva-blue-800 px-6 py-3 rounded-full font-semibold hover:bg-aviva-yellow-400 transition-all duration-200 transform hover:-translate-y-0.5 shadow-md hover:shadow-lg;
+  }
+  
+  .aviva-button-secondary {
+    @apply border-2 border-aviva-blue-600 text-aviva-blue-600 px-6 py-3 rounded-full font-semibold hover:bg-aviva-blue-600 hover:text-white transition-all duration-200 transform hover:-translate-y-0.5;
+  }
+  
+  .aviva-card {
+    @apply bg-white rounded-aviva-lg shadow-aviva-card border border-aviva-neutral-300 p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1;
+  }
+  
+  .aviva-hero-skew {
+    transform: skew(-20deg) scale(1);
+    transform-origin: top left;
+  }
+  
+  .aviva-hero-unskew {
+    transform: skew(20deg) scale(1);
+    transform-origin: top;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-delay-200 {
+    animation-delay: 0.2s;
+  }
+  
+  .animate-delay-400 {
+    animation-delay: 0.4s;
+  }
+  
+  .animate-delay-600 {
+    animation-delay: 0.6s;
+  }
+  
+  /* Custom border radius utilities */
+  .rounded-aviva { border-radius: var(--radius-aviva); }
+  .rounded-aviva-lg { border-radius: var(--radius-aviva-lg); }
+  .rounded-aviva-hero { border-radius: var(--radius-aviva-hero); }
+  
+  /* Custom shadow utilities */
+  .shadow-aviva { box-shadow: var(--shadow-aviva); }
+  .shadow-aviva-card { box-shadow: var(--shadow-aviva-card); }
+  
+  /* Font family utilities */
+  .font-aviva-display { font-family: var(--font-aviva-display); }
+  .font-aviva-regular { font-family: var(--font-aviva-regular); }
+  .font-display-bold { font-weight: 500; }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom animations for Aviva style - float animation now defined in Tailwind config */

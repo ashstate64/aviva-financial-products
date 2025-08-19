@@ -1,0 +1,137 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        // Aviva Primary Colors
+        'aviva-blue': {
+          50: '#f0f9ff',
+          100: '#e6f3fe',
+          200: '#cee6fd',
+          300: '#9ccdfb',
+          400: '#557bdd',
+          500: '#1c4fd2',
+          600: '#1034bf',
+          700: '#0c278f',
+          800: '#191d64',
+          900: '#13164b',
+        },
+        'aviva-yellow': {
+          50: '#fffef7',
+          100: '#fffcf1',
+          200: '#fff9e3',
+          300: '#fff3c6',
+          400: '#ffe663',
+          500: '#ffd900',
+          600: '#ffc900',
+          700: '#e6b800',
+          800: '#cc9900',
+          900: '#b38800',
+        },
+        'aviva-wealth': {
+          100: '#e6f3fe',
+          300: '#9ccdfb',
+          700: '#1d2c42',
+          800: '#05142d',
+          900: '#05142d',
+        },
+        'aviva-neutral': {
+          100: '#ffffff',
+          200: '#f7f7f7',
+          300: '#eeefee',
+          400: '#c6c6c6',
+          500: '#8c8c8c',
+          600: '#737373',
+          700: '#535353',
+          800: '#333333',
+          900: '#191919',
+        },
+        'aviva-green': {
+          50: '#f6fdf6',
+          100: '#fafdf8',
+          200: '#f3faee',
+          300: '#e8f5dc',
+          400: '#dcf0cb',
+          500: '#d0ebb9',
+          600: '#88a388',
+          700: '#1a3b35',
+          800: '#00251f',
+          900: '#000d0b',
+        },
+        'aviva-teal': {
+          50: '#f0fdff',
+          100: '#ebf7f8',
+          200: '#cdebee',
+          300: '#9bd7dd',
+          400: '#69c3cb',
+          500: '#37afba',
+          600: '#3c99a5',
+          700: '#0f697a',
+          800: '#00596b',
+          900: '#004b5b',
+        },
+      },
+      fontFamily: {
+        'aviva-display': ['Aviva Curve', 'Source Sans Pro', 'system-ui', 'sans-serif'],
+        'aviva-regular': ['Source Sans Pro', 'system-ui', 'sans-serif'],
+      },
+      fontWeight: {
+        'light': '300',
+        'normal': '400',
+        'medium': '500',
+        'semibold': '600',
+        'bold': '700',
+        'display-bold': '500',
+      },
+      animation: {
+        'panel-animation': 'panel-animation 0.75s ease-in-out',
+        'content-animation': 'content-animation 0.75s ease-in-out',
+        'shimmer': 'shimmer 2s linear infinite',
+        'fade-in': 'fade-in 0.3s ease-in-out',
+        'slide-up': 'slide-up 0.6s ease-out',
+        'float': 'float 3s ease-in-out infinite',
+      },
+      keyframes: {
+        'panel-animation': {
+          '0%': { scale: '0.915' },
+          '100%': { scale: '1' },
+        },
+        'content-animation': {
+          '0%': { opacity: '0', transform: 'translateY(60px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'shimmer': {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(100vw)' },
+        },
+        'fade-in': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        'slide-up': {
+          '0%': { opacity: '0', transform: 'translateY(32px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'float': {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+      },
+      borderRadius: {
+        'aviva': '10px',
+        'aviva-lg': '20px',
+        'aviva-hero': '60px',
+      },
+      boxShadow: {
+        'aviva': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+        'aviva-card': '0 4px 12px 0 rgba(0, 0, 0, 0.1)',
+      },
+    },
+  },
+  plugins: [],
+};
